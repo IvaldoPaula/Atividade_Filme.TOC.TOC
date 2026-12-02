@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade Reflexiva – Filme "TOC TOC"</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f4f7fa;
+            color: #1e2a3a;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem 2rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b3b5c;
+            border-left: 8px solid #2e86c1;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: #5d6d7e;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            font-weight: 400;
+        }
+        .info-box {
+            background: #eaf2f8;
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 2.2rem;
+            font-size: 0.98rem;
+            border: 1px solid #d4e6f1;
+        }
+        .info-box strong { color: #1b4f72; }
+
+        /* Formulário de identificação */
+        .ident-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem 1.2rem;
+        }
+        .ident-form .field-full { grid-column: 1 / -1; }
+        .field label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1b4f72;
+            margin-bottom: 0.35rem;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #c9d6e2;
+            border-radius: 12px;
+            font-size: 0.98rem;
+            font-family: inherit;
+            color: #1e2a3a;
+            background: #fbfcfd;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .field input:focus, .field select:focus {
+            outline: none;
+            border-color: #2e86c1;
+            box-shadow: 0 0 0 3px rgba(46, 134, 193, 0.15);
+        }
+        .erro-ident {
+            display: none;
+            background: #fdecea;
+            color: #a93226;
+            border: 1px solid #f5b7b1;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        .erro-ident.show { display: block; }
+
+        /* Questões */
+        .question {
+            background: #ffffff;
+            border: 1px solid #dbe4ec;
+            border-radius: 16px;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 1.4rem;
+            transition: box-shadow 0.2s ease;
+        }
+        .question:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+            border-color: #a9cce3;
+        }
+        .question p.enunciado {
+            font-weight: 600;
+            font-size: 1.02rem;
+            margin-bottom: 1rem;
+            color: #0b3b5c;
+        }
+        .question p.enunciado span.numero {
+            display: inline-block;
+            background: #2e86c1;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 30px;
+            padding: 0.15rem 0.8rem;
+            margin-right: 0.6rem;
+        }
+        .opcoes { list-style: none; padding-left: 0; }
+        .opcoes li {
+            margin-bottom: 0.55rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.98rem;
+            color: #2c3e50;
+        }
+        .opcoes li input[type="radio"] {
+            margin-top: 0.3rem;
+            accent-color: #2e86c1;
+            transform: scale(1.15);
+            flex-shrink: 0;
+        }
+        .opcoes li label { cursor: pointer; flex: 1; }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+        .btn {
+            background: #2e86c1;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            padding: 0.85rem 1.6rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, opacity 0.2s ease;
+        }
+        .btn:hover:not(:disabled) { background: #1b4f72; }
+        .btn:disabled {
+            background: #aeb6bf;
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+        .btn-block { width: 100%; margin-top: 1.6rem; }
+
+        /* Resultado */
+        .resultado-box {
+            background: #eaf2f8;
+            border-radius: 16px;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid #d4e6f1;
+        }
+        .identificacao-final {
+            font-size: 0.95rem;
+            color: #1b4f72;
+            margin-bottom: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px dashed #a9cce3;
+        }
+        .identificacao-final strong { color: #0b3b5c; }
+        .resultado-box .score {
+            font-size: 1.25rem;
+            color: #0b3b5c;
+            margin-bottom: 0.3rem;
+        }
+        .resultado-box .percent {
+            font-size: 1.1rem;
+            color: #1b4f72;
+            margin-bottom: 0.6rem;
+        }
+        .revisao-item {
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 6px solid #ccc;
+            background: #fbfcfd;
+        }
+        .revisao-item.correta { border-left-color: #27ae60; }
+        .revisao-item.incorreta { border-left-color: #e74c3c; }
+        .revisao-item p { margin-bottom: 0.35rem; font-size: 0.96rem; }
+        .comentario-revisao {
+            color: #5d6d7e;
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+        }
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 1.5rem;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem 1rem; }
+            h1 { font-size: 1.5rem; padding-left: 1rem; }
+            .subtitle { padding-left: 1rem; font-size: 1rem; }
+            .question { padding: 1.2rem 1rem; }
+            .actions { justify-content: center; }
+            .btn { width: 100%; }
+            .ident-form { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎬 Atividade Reflexiva – Filme "TOC TOC" (2017)</h1>
+    <p class="subtitle">Professor(a): Educação Física • Ensino Médio • Saúde, empatia e trabalho em equipe</p>
+
+    <!-- TELA INICIAL: identificação -->
+    <div id="startArea">
+        <div class="info-box">
+            <strong>📌 Orientações:</strong> Assista ao filme com atenção e responda às questões objetivas.
+            Cada questão possui apenas <strong>uma alternativa correta</strong>. Ao final, você verá seu resultado
+            e os comentários sobre os temas abordados: transtornos de ansiedade, respeito às diferenças,
+            cooperação e cuidado com a saúde mental.
+        </div>
+
+        <form class="ident-form" id="identForm" novalidate>
+            <div class="field field-full">
+                <label for="nome">Nome do(a) aluno(a) *</label>
+                <input type="text" id="nome" placeholder="Digite seu nome completo" autocomplete="name">
+            </div>
+            <div class="field">
+                <label for="serie">Série *</label>
+                <select id="serie">
+                    <option value="">Selecione...</option>
+                    <option value="1º ano">1º ano</option>
+                    <option value="2º ano">2º ano</option>
+                    <option value="3º ano">3º ano</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="turma">Turma *</label>
+                <input type="text" id="turma" placeholder="Ex.: A, B, C..." autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-block">Iniciar atividade</button>
+        </form>
+
+        <div class="erro-ident" id="erroIdent">Por favor, preencha o nome, a série e a turma para iniciar.</div>
+    </div>
+
+    <!-- TELA DO QUIZ -->
+    <div id="quizArea" style="display:none;">
+        <div class="question" id="questionBox"></div>
+        <div class="actions">
+            <button class="btn" id="nextBtn" disabled>Próxima questão</button>
+        </div>
+    </div>
+
+    <!-- TELA DO RESULTADO -->
+    <div id="resultArea" style="display:none;"></div>
+
+    <div class="footer">
+        Atividade elaborada para o Ensino Médio • Disciplina: Educação Física • Tema transversal: Saúde e Cidadania<br>
+        Filme: "TOC TOC" (2017, direção de Vicente Villanueva)
+    </div>
+</div>
+
+<script>
+const questions = [
+    {
+        enunciado: "Qual é o ponto de partida que reúne os personagens na sala de espera do consultório?",
+        opcoes: [
+            "Um curso de formação sobre saúde mental.",
+            "Um erro na agenda do consultório, que marca todos os pacientes no mesmo horário.",
+            "Uma festa de confraternização entre pacientes.",
+            "Um treino esportivo promovido pelo médico."
+        ],
+        correta: 1,
+        comentario: "O enredo se desenrola a partir de um erro de agendamento que coloca seis pacientes com TOC na mesma sala de espera, no mesmo horário."
+    },
+    {
+        enunciado: "O médico responsável pelo atendimento, Dr. Palomero, está ausente porque:",
+        opcoes: [
+            "esqueceu o compromisso.",
+            "sofreu um acidente de carro.",
+            "teve o voo atrasado.",
+            "decidiu cancelar todas as consultas."
+        ],
+        correta: 2,
+        comentario: "O Dr. Palomero está ausente porque seu voo atrasou, o que força os pacientes a interagirem por horas."
+    },
+    {
+        enunciado: "O personagem Emilio (Paco León) é caracterizado por qual conjunto de comportamentos?",
+        opcoes: [
+            "Necessidade constante de lavar as mãos e evitar contato com objetos.",
+            "Impulso de fazer cálculos matemáticos com tudo ao redor (aritmomania) e acumulação (síndrome de Diógenes).",
+            "Repetição de palavras e medo de falar em público.",
+            "Obsessão por simetria e evitar pisar em linhas."
+        ],
+        correta: 1,
+        comentario: "Emilio é taxista e apresenta aritmomania (compulsão por cálculos) e síndrome de Diógenes (acumulação)."
+    },
+    {
+        enunciado: "Blanca (Alexandra Jiménez) sofre de misofobia. Isso significa que ela tem:",
+        opcoes: [
+            "medo de lugares altos.",
+            "pavor de micro-organismos e contaminação, levando a compulsões de limpeza.",
+            "obsessão por números e cálculos.",
+            "necessidade de repetir gestos religiosos."
+        ],
+        correta: 1,
+        comentario: "Misofobia é o medo exagerado de contaminação e sujeira, levando a rituais de limpeza."
+    },
+    {
+        enunciado: "A personagem Lili (Nuria Herrero) apresenta ecolalia e palilalia. Esses termos estão relacionados a:",
+        opcoes: [
+            "repetição involuntária de sons, palavras ou frases ditas por outras pessoas ou por si mesma.",
+            "medo intenso de morrer (tanatofobia).",
+            "compulsão por organização simétrica.",
+            "tiques motores de piscar os olhos."
+        ],
+        correta: 0,
+        comentario: "Ecolalia é repetir o que outros dizem; palilalia é repetir as próprias palavras. Lili também tem tanatofobia (medo de morrer)."
+    },
+    {
+        enunciado: "Federico (Oscar Martínez) tem Síndrome de Tourette. No filme, isso se manifesta principalmente por meio de:",
+        opcoes: [
+            "compulsão por lavar as mãos.",
+            "coprolalia (dizer palavrões involuntariamente) e copropraxia (gestos obscenos).",
+            "medo de pisar em linhas.",
+            "necessidade de fazer cálculos mentais."
+        ],
+        correta: 1,
+        comentario: "A Síndrome de Tourette manifesta-se por tiques motores e vocais, incluindo coprolalia e copropraxia."
+    },
+    {
+        enunciado: "Ana María (Rossy de Palma) tem um TOC de cunho religioso. Qual comportamento é típico dela?",
+        opcoes: [
+            "Fazer o sinal da cruz repetidamente e clamar por Deus.",
+            "Contar azulejos e organizar objetos por cores.",
+            "Evitar qualquer contato físico com outras pessoas.",
+            "Repetir as últimas palavras que ouve."
+        ],
+        correta: 0,
+        comentario: "Ana María tem um TOC religioso e faz o sinal da cruz repetidamente como compulsão."
+    },
+    {
+        enunciado: "Otto (Adrián Lastra) não consegue pisar em linhas no chão. Esse comportamento está ligado a:",
+        opcoes: [
+            "TOC por simetria e organização.",
+            "Síndrome de Tourette.",
+            "Tanatofobia.",
+            "Aritmomania."
+        ],
+        correta: 0,
+        comentario: "Otto tem TOC por simetria e evita pisar em linhas, buscando ordem e equilíbrio."
+    },
+    {
+        enunciado: "A convivência forçada na sala de espera faz com que os personagens, inicialmente estranhos, desenvolvam:",
+        opcoes: [
+            "competição e rivalidade para ver quem tem o transtorno mais grave.",
+            "um vínculo de empatia, apoio mútuo e compreensão das diferenças.",
+            "indiferença total, ignorando uns aos outros.",
+            "uma disputa para decidir quem lidera o grupo."
+        ],
+        correta: 1,
+        comentario: "A convivência forçada gera empatia e apoio mútuo, mostrando que o vínculo é terapêutico."
+    },
+    {
+        enunciado: "Em determinado momento, o grupo propõe uma espécie de \"terapia de grupo\" informal. O objetivo dessa dinâmica é:",
+        opcoes: [
+            "cada um expor seus medos e compulsões, tentando controlá-los com o apoio dos colegas.",
+            "escolher o paciente mais apto a ser atendido primeiro.",
+            "provar que o médico é incapaz.",
+            "criar regras rígidas de convivência."
+        ],
+        correta: 0,
+        comentario: "O grupo improvisa uma terapia coletiva, na qual cada um enfrenta seus medos com o suporte dos colegas."
+    },
+    {
+        enunciado: "O filme utiliza o humor para abordar o TOC. Qual é a principal consequência positiva dessa escolha?",
+        opcoes: [
+            "Ridicularizar as pessoas com transtornos mentais.",
+            "Tornar o tema mais acessível e estimular a reflexão sem perder a seriedade do sofrimento envolvido.",
+            "Minimizar a importância do tratamento médico.",
+            "Mostrar que o TOC não é um problema real."
+        ],
+        correta: 1,
+        comentario: "O humor torna o tema acessível sem ridicularizar o sofrimento, favorecendo a reflexão."
+    },
+    {
+        enunciado: "A frase \"cada um é muito mais que a condição patológica que o levou até ali\" resume qual mensagem central do filme?",
+        opcoes: [
+            "As pessoas se resumem aos seus diagnósticos.",
+            "O transtorno é a parte mais importante da identidade de alguém.",
+            "É preciso enxergar a pessoa além do transtorno, com suas qualidades, histórias e potencialidades.",
+            "Pessoas com TOC não podem ter uma vida social."
+        ],
+        correta: 2,
+        comentario: "A mensagem central é que a pessoa não se reduz ao diagnóstico; há histórias, qualidades e potencialidades."
+    },
+    {
+        enunciado: "De que forma o filme contribui para o combate ao preconceito em relação à saúde mental?",
+        opcoes: [
+            "Mostrando que pessoas com transtornos são violentas e devem ser isoladas.",
+            "Apresentando personagens humanizados, com os quais o público pode se identificar e criar empatia.",
+            "Reforçando estereótipos negativos sobre doenças mentais.",
+            "Sugerindo que o TOC é apenas \"frescura\" ou \"mania\"."
+        ],
+        correta: 1,
+        comentario: "Ao humanizar os personagens, o filme combate estereótipos e promove empatia."
+    },
+    {
+        enunciado: "A cooperação que surge entre os pacientes ao longo do filme pode ser relacionada, no contexto da Educação Física, a:",
+        opcoes: [
+            "competição individualista, em que cada um busca seu próprio resultado.",
+            "valores como solidariedade, respeito às diferenças e trabalho em equipe, fundamentais para o esporte e para a vida em sociedade.",
+            "a necessidade de excluir quem não se encaixa no padrão.",
+            "a busca por desempenho físico a qualquer custo."
+        ],
+        correta: 1,
+        comentario: "A cooperação no filme dialoga com valores esportivos como solidariedade, respeito e trabalho em equipe."
+    },
+    {
+        enunciado: "A ansiedade está presente em todos os personagens de \"TOC TOC\". No contexto da saúde integral, a prática regular de atividade física pode:",
+        opcoes: [
+            "substituir completamente o tratamento psicológico e medicamentoso.",
+            "contribuir para a redução do estresse e da ansiedade, sendo uma aliada no cuidado com a saúde mental.",
+            "agravar os sintomas de TOC em todos os casos.",
+            "ser irrelevante para o bem-estar emocional."
+        ],
+        correta: 1,
+        comentario: "A atividade física é uma aliada no controle do estresse e da ansiedade, integrando o cuidado com a saúde mental."
+    },
+    {
+        enunciado: "O que o filme sugere sobre a importância do apoio social (amigos, família, grupo) no enfrentamento de transtornos mentais?",
+        opcoes: [
+            "Que o isolamento é a melhor estratégia.",
+            "Que o acolhimento e a compreensão mútua fortalecem o processo de superação e reduzem o sofrimento.",
+            "Que apenas o médico pode ajudar, sendo o grupo dispensável.",
+            "Que pessoas com TOC não devem conviver em grupo."
+        ],
+        correta: 1,
+        comentario: "O apoio social é retratado como fundamental para o enfrentamento e a redução do sofrimento."
+    },
+    {
+        enunciado: "A personagem Tiffany, a recepcionista, inicialmente demonstra irritabilidade e desprezo pelo sofrimento dos pacientes. Essa atitude representa, no filme:",
+        opcoes: [
+            "um exemplo de empatia e acolhimento.",
+            "a falta de informação e a indiferença que muitas vezes cercam as questões de saúde mental na sociedade.",
+            "o comportamento ideal de um profissional de saúde.",
+            "uma crítica à educação física escolar."
+        ],
+        correta: 1,
+        comentario: "A atitude de Tiffany reflete a desinformação e a indiferença social em relação à saúde mental."
+    },
+    {
+        enunciado: "Ao final da experiência, os personagens passam por alguma transformação? Qual alternativa melhor representa esse desfecho?",
+        opcoes: [
+            "Eles se tornam pessoas perfeitas, sem nenhum traço de TOC.",
+            "Eles desistem de buscar ajuda profissional.",
+            "Eles passam a se compreender melhor, criam laços afetivos e percebem que o convívio e o apoio mútuo são ferramentas valiosas no cuidado com a saúde mental.",
+            "Eles continuam isolados e sem qualquer vínculo."
+        ],
+        correta: 2,
+        comentario: "O desfecho mostra que os personagens se compreendem melhor e valorizam o convívio e o apoio mútuo."
+    },
+    {
+        enunciado: "Qual das alternativas abaixo NÃO representa um tema abordado em \"TOC TOC\"?",
+        opcoes: [
+            "Empatia e respeito às diferenças.",
+            "A importância do diagnóstico e do tratamento adequado para transtornos mentais.",
+            "A superioridade de pessoas sem transtornos sobre aquelas que os possuem.",
+            "O poder do vínculo e da cooperação no enfrentamento de dificuldades."
+        ],
+        correta: 2,
+        comentario: "O filme não defende a superioridade de pessoas sem transtornos; pelo contrário, humaniza e acolhe as diferenças."
+    },
+    {
+        enunciado: "Considerando os debates sobre inclusão e saúde mental, qual atitude é mais coerente com os valores defendidos pelo filme?",
+        opcoes: [
+            "Evitar falar sobre transtornos mentais para não constranger ninguém.",
+            "Buscar informação, praticar a empatia e acolher as pessoas sem julgamentos, reconhecendo que todos têm desafios e potencialidades.",
+            "Tratar pessoas com TOC como \"casos perdidos\" e evitar convivência.",
+            "Acreditar que atividade física e saúde mental são temas desconectados."
+        ],
+        correta: 1,
+        comentario: "A atitude mais coerente é buscar informação, praticar a empatia e acolher sem julgamentos."
+    }
+];
+
+let current = 0;
+const answers = new Array(questions.length).fill(null);
+const aluno = { nome: '', serie: '', turma: '' };
+
+const startArea  = document.getElementById('startArea');
+const quizArea   = document.getElementById('quizArea');
+const resultArea = document.getElementById('resultArea');
+const questionBox = document.getElementById('questionBox');
+const nextBtn     = document.getElementById('nextBtn');
+const identForm   = document.getElementById('identForm');
+const erroIdent   = document.getElementById('erroIdent');
+
+/* ---------- Identificação ---------- */
+identForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome  = document.getElementById('nome').value.trim();
+    const serie = document.getElementById('serie').value;
+    const turma = document.getElementById('turma').value.trim();
+
+    if (!nome || !serie || !turma) {
+        erroIdent.classList.add('show');
+        return;
+    }
+    erroIdent.classList.remove('show');
+
+    aluno.nome  = nome;
+    aluno.serie = serie;
+    aluno.turma = turma;
+
+    startArea.style.display = 'none';
+    quizArea.style.display  = 'block';
+    renderQuestion();
+});
+
+/* ---------- Renderização das questões ---------- */
+function renderQuestion() {
+    const q = questions[current];
+
+    let html = `<p class="enunciado"><span class="numero">${current + 1}</span> ${q.enunciado}</p><ul class="opcoes">`;
+
+    q.opcoes.forEach((opcao, idx) => {
+        const id = `q${current}_${idx}`;
+        const checked = answers[current] === idx ? 'checked' : '';
+        const letra = String.fromCharCode(97 + idx);
+        html += `
+            <li>
+                <input type="radio" name="q${current}" id="${id}" value="${idx}" ${checked}>
+                <label for="${id}">${letra}) ${opcao}</label>
+            </li>
+        `;
+    });
+
+    html += `</ul>`;
+    questionBox.innerHTML = html;
+
+    nextBtn.disabled = answers[current] === null;
+    nextBtn.textContent = current === questions.length - 1
+        ? 'Finalizar e ver resultado'
+        : 'Próxima questão';
+
+    questionBox.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.addEventListener('change', (e) => {
+            answers[current] = Number(e.target.value);
+            nextBtn.disabled = false;
+        });
+    });
+}
+
+nextBtn.addEventListener('click', () => {
+    if (answers[current] === null) return;
+
+    if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+    } else {
+        showResult();
+    }
+});
+
+/* ---------- Resultado final ---------- */
+function showResult() {
+    quizArea.style.display   = 'none';
+    resultArea.style.display = 'block';
+
+    let score = 0;
+    questions.forEach((q, i) => {
+        if (answers[i] === q.correta) score++;
+    });
+
+    const pct = Math.round((score / questions.length) * 100);
+
+    let msg = '';
+    if (pct >= 90)      msg = 'Excelente! Você demonstrou grande compreensão sobre os temas do filme.';
+    else if (pct >= 70) msg = 'Muito bom! Você compreendeu bem os principais pontos abordados.';
+    else if (pct >= 50) msg = 'Bom! Vale revisar alguns temas para aprofundar a reflexão.';
+    else                msg = 'Continue refletindo! Releia os comentários e assista novamente ao filme com atenção.';
+
+    let html = `
+        <div class="resultado-box">
+            <div class="identificacao-final">
+                <strong>Aluno(a):</strong> ${escapeHtml(aluno.nome)} &nbsp;•&nbsp;
+                <strong>Série:</strong> ${escapeHtml(aluno.serie)} &nbsp;•&nbsp;
+                <strong>Turma:</strong> ${escapeHtml(aluno.turma)}
+            </div>
+            <p class="score">Você acertou <strong>${score}</strong> de <strong>${questions.length}</strong> questões.</p>
+            <p class="percent">Aproveitamento: <strong>${pct}%</strong></p>
+            <p>${msg}</p>
+        </div>
+        <h3>📋 Revisão das respostas</h3>
+    `;
+
+    questions.forEach((q, i) => {
+        const user = answers[i];
+        const acertou = user === q.correta;
+        const userLetra = String.fromCharCode(97 + user);
+        const corretaLetra = String.fromCharCode(97 + q.correta);
+
+        html += `
+            <div class="revisao-item ${acertou ? 'correta' : 'incorreta'}">
+                <p><strong>${i + 1}. ${q.enunciado}</strong></p>
+                <p>Sua resposta: <strong>${userLetra}) ${q.opcoes[user]}</strong> ${acertou ? '✅' : '❌'}</p>
+                ${!acertou ? `<p>Resposta correta: <strong>${corretaLetra}) ${q.opcoes[q.correta]}</strong></p>` : ''}
+                <p class="comentario-revisao"><em>Comentário: ${q.comentario}</em></p>
+            </div>
+        `;
+    });
+
+    html += `
+        <div class="actions">
+            <button class="btn" onclick="location.reload()">Refazer atividade</button>
+        </div>
+    `;
+
+    resultArea.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escapeHtml(text) {
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+</script>
+</body>
+</html>
